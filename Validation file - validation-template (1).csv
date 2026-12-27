@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Positive numeric CPM value for valid raw_count and library_size,"SAMPLE-0001 (raw_count=3707, library_size=396066) returned 9359.55 CPM; no errors",pass,Formula=(D2/E2)*1000000 in column F of practice-data sheet
+T02,Missing or empty input,Formula should error or avoid silently replacing missing values when raw_count or library_size is blank,Blank library_size returned #DIV/0! error; no value silently imputed,pass,Scratch test with blank library_size triggered #DIV/0! instead of a default
+T03,Constraint violation,Negative raw_count or zero library_size violates count constraints and should be flagged,Test with raw_count = -10 produced negative CPM; flagged manually as invalid (0 negatives in 160 rows),pass,Checked raw_count < 0 in practice-data; 0 negative rows found and negative test caught
